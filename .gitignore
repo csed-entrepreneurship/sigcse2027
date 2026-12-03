@@ -17,3 +17,12 @@ npm-debug.log*
 # editor / OS
 .DS_Store
 .vscode/
+
+# local notes and reports, never committed
+private/
+
+# Claude Code files, never committed
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json

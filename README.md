@@ -20,22 +20,25 @@ npm run check    # type checking
 
 ## Edit the event
 
-The constants at the top of `src/pages/index.astro` hold every event fact: the name and
-date, the agenda, the organizers, the FAQ, and the sponsorship section. Edit them there and
+The constants at the top of `src/pages/index.astro` hold every event fact: the date and
+place, the schedule, the organizers, the FAQ, and the sponsorship note. Edit them there and
 the page follows.
 
-- `STATUS_NOTE` shows a notice under the title. Set it to `''` to hide it.
 - `SPONSOR_OPEN` set to `false` hides the sponsorship section.
 - Organizer photos are in `public/photos/`.
 
-The header and footer are in `src/layouts/Base.astro`. Colors for the light and dark themes
-are in `src/styles/tokens.css`.
+The header and footer are in `src/layouts/Base.astro`. Colors and the font stack are in
+`tailwind.config.mjs`.
 
 ## Deploy
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the site and deploys it
-to GitHub Pages on every push to `main`. In the repository settings, set **Settings > Pages >
-Build and deployment > Source** to **GitHub Actions**.
+to GitHub Pages on every push to `main`.
+
+GitHub Pages has to be turned on once before the first deploy can succeed. Without it the
+deploy step fails with `Creating Pages deployment failed ... Not Found`. To turn it on, open
+**Settings > Pages** in the repository and set **Build and deployment > Source** to
+**GitHub Actions**. Then re-run the failed workflow from the Actions tab, or push to `main`.
 
 The site lives at <https://csed-entrepreneurship.github.io/sigcse2027/>. If the repository
 is renamed or moved, update `site` and `base` in [`astro.config.mjs`](astro.config.mjs) to
