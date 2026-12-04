@@ -35,11 +35,13 @@ The header and footer are in `src/layouts/Base.astro`. Colors and the font stack
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the site and deploys it
 to GitHub Pages on every push to `main`.
 
-GitHub Pages has to be turned on once before the first deploy can succeed. Without it the
-deploy step fails with `Creating Pages deployment failed ... Not Found`. To turn it on, open
-**Settings > Pages** in the repository and set **Build and deployment > Source** to
-**GitHub Actions**. Then re-run the failed workflow from the Actions tab, or push to `main`.
+In the repository's **Settings > Pages**, **Build and deployment > Source** must be
+**GitHub Actions**. If it is set to **Deploy from a branch**, GitHub publishes the README
+instead of the site.
 
-The site lives at <https://csed-entrepreneurship.github.io/sigcse2027/>. If the repository
-is renamed or moved, update `site` and `base` in [`astro.config.mjs`](astro.config.mjs) to
-match the new address.
+The site lives at <https://csee.cs.ou.edu/>. OU IT points that name at
+`csed-entrepreneurship.github.io` with a CNAME record, and the same name is entered as the
+custom domain in **Settings > Pages**. The old address,
+`csed-entrepreneurship.github.io/sigcse2027/`, forwards there. If the address changes, update
+`site` and `base` in [`astro.config.mjs`](astro.config.mjs) and the custom domain in
+**Settings > Pages**.
